@@ -1,4 +1,4 @@
-import React from 'react'
+import {useLayoutEffect} from 'react'
 
 import Navbar from '../../components/Navbar/navbar'
 import Hero from '../../components/Hero/hero'
@@ -13,6 +13,11 @@ import Laboratory from "../../components/Laboratory/laboratory";
 import './home.css'
 
 const Home = () => {
+    useLayoutEffect(() => {
+        const id = window.location.hash.slice(1)
+        if (id) document.getElementById(id)?.scrollIntoView({behavior: 'instant'})
+    }, [])
+
     return (<div className="home-container">
         <title>ECPSP</title>
         <meta property="og:title" content="ECPSP"/>

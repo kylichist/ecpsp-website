@@ -1,3 +1,8 @@
+body {
+    margin: 0;
+    background: #fff;
+}
+
 .not-found-container1 {
     width: 100%;
     display: flex;
@@ -6,6 +11,9 @@
     align-items: center;
     flex-direction: column;
     justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    padding: 24px;
+    box-sizing: border-box;
 }
 
 .not-found-container2 {
@@ -18,22 +26,34 @@
 
 .not-found-text2 {
     color: rgb(38, 38, 38);
-    font-size: 252px;
+    font-size: clamp(72px, 18vw, 252px);
     margin-top: -20px;
     font-weight: 900;
     margin-bottom: -20px;
-    letter-spacing: -20px;
+    letter-spacing: clamp(-5px, -2vw, -20px);
+    line-height: 1;
 }
 
 .not-found-container3 {
-    width: 421px;
+    width: min(100%, 560px);
     display: flex;
     align-items: center;
     flex-direction: column;
     justify-content: center;
+    margin-top: 12px;
 }
 
 .not-found-text3 {
     text-align: center;
     font-weight: 400;
+    color: #555;
+    line-height: 1.35;
+}
+
+h3 {
+    margin: 0 0 8px;
+    color: #666;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-transform: uppercase;
 }
