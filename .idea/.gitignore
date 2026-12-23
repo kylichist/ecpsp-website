@@ -6,5 +6,12 @@
 # Datasource local storage ignored files
 /dataSources/
 /dataSources.local.xml
+
+# Copilot Plugin migration data
 /copilot.data.migration.agent.xml
 /copilot.data.migration.edit.xml
+/copilot.data.migration.ask.xml
+/copilot.data.migration.ask2agent.xml
+
+# Discord Plugin files
+/discord.xml
