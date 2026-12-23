@@ -75,7 +75,6 @@ module.exports = {
                 {from: path.resolve(__dirname, "../public/browserconfig.xml"), to: "browserconfig.xml"},
                 {from: path.resolve(__dirname, "../public/404.html"), to: "404.html"},
                 {from: path.resolve(__dirname, "../public/404.css"), to: "404.css"},
-                {from: path.resolve(__dirname, "../public/503.html"), to: "503.html"},
                 {from: path.resolve(__dirname, "../public/favicon.ico"), to: "favicon.ico"},
                 {from: path.resolve(__dirname, "../public/images"), to: "images"},
                 {from: path.resolve(__dirname, "../public/pdfs"), to: "pdfs"},
