@@ -1,103 +1,94 @@
-.contact10-container {
+.contacts {
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 2rem 1rem;
-    box-sizing: border-box;
     width: 100%;
     overflow-x: hidden;
 }
 
-.contact10-max-width {
+.contacts-content {
     width: 100%;
-    max-width: var(--dl-layout-size-maxwidth);
-    box-sizing: border-box;
-    padding-left: 16px;
-    padding-right: 16px;
-}
-
-.contact10-content1 {
+    max-width: var(--content-width);
+    padding-inline: 16px;
     display: flex;
     flex-wrap: wrap;
     gap: 40px;
     align-items: flex-start;
     justify-content: space-between;
-    box-sizing: border-box;
 }
 
-.contact10-text-block {
+.contacts-text {
     flex: 1 1 400px;
     display: flex;
     flex-direction: column;
     gap: 32px;
     min-width: 280px;
-    box-sizing: border-box;
 }
 
-.contact10-heading {
-    font-family: 'Stix Two Text', serif;
+.contacts-heading {
+    font-family: var(--heading-font);
     font-size: 48px;
     margin-bottom: 8px;
 }
 
-.contact10-section h3 {
+.contacts-section h3 {
     margin: 0 0 4px 0;
     font-size: 20px;
     font-weight: 600;
 }
 
-.contact10-section p {
+.contacts-section p {
     margin: 4px 0;
     line-height: 1.7;
     font-size: 16px;
     word-break: break-word;
 }
 
-.contact10-section a {
+.contacts-section a {
     color: #0070f3;
     text-decoration: none;
     word-break: break-all;
 }
 
-.contact10-section a:hover {
+.contacts-section a:hover {
     text-decoration: underline;
 }
 
-.contact10-map {
+.contacts-map {
     flex: 1 1 500px;
     min-width: 300px;
     min-height: 300px;
     height: 100%;
     max-height: 400px;
-    box-sizing: border-box;
     border-radius: 12px;
     overflow: hidden;
 }
 
-.contact10-map iframe {
+.contacts-map iframe {
     width: 100%;
     height: 100%;
-    border: none;
+    border-radius: 12px;
     display: block;
     min-height: 300px;
 }
 
 @media (max-width: 1024px) {
-    .contact10-heading {
+    .contacts-heading {
         font-size: 36px;
     }
 
-    .contact10-map {
+    .contacts-map {
         height: 280px;
     }
 }
 
 @media (max-width: 768px) {
-    .contact10-content1 {
+    .contacts-content {
         flex-direction: column;
     }
 
-    .contact10-map {
+    .contacts-map {
         width: 100%;
         height: 220px;
         min-height: 220px;
@@ -105,51 +96,74 @@
 }
 
 @media (max-width: 480px) {
-    .contact10-heading {
+    .contacts-heading {
         font-size: 28px;
         text-align: center;
     }
 
-    .contact10-text-block {
+    .contacts-text {
         gap: 24px;
     }
 
-    .contact10-section h3 {
+    .contacts-section h3 {
         font-size: 18px;
     }
 
-    .contact10-section p {
+    .contacts-section p {
         font-size: 15px;
     }
 
-    .contact10-map {
+    .contacts-map {
         height: 180px;
         min-height: 180px;
     }
 }
 
-.clickable {
+.directions-trigger {
     cursor: pointer;
+    padding: 0;
+    font: inherit;
+    font-style: italic;
     text-decoration: underline;
-    color: #007bff;
+    color: #005fcc;
 }
 
-.fullscreen-backdrop {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1000;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.8);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.fullscreen-image {
+.directions-dialog {
+    padding: 0;
+    background: transparent;
     max-width: 90vw;
-    max-height: 90vh;
+    max-height: 90dvh;
     border-radius: 8px;
     box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.directions-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.directions-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--text-color);
+    font-size: 30px;
+    line-height: 1;
+}
+
+.directions-close:focus-visible {
+    outline-color: #fff;
+    outline-offset: -5px;
+}
+
+.directions-image {
+    width: auto;
+    height: auto;
+    max-width: 90vw;
+    max-height: 90dvh;
 }

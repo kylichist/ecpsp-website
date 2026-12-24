@@ -1,52 +1,52 @@
-.testimonials-container10 {
+.partners {
     padding: 40px 20px;
-    max-width: var(--dl-layout-size-maxwidth);
+    max-width: var(--content-width);
     margin: 0 auto;
-    box-sizing: border-box;
 }
 
-.testimonials-title {
+.partners-title {
     font-size: 48px;
     text-align: center;
     margin-bottom: 60px;
-    font-family: 'Stix Two Text', serif;
+    font-family: var(--heading-font);
 }
 
-.testimonials-grid {
+.partners-grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     row-gap: 40px;
     column-gap: 20px;
-    box-sizing: border-box;
 }
 
-.testimonials-item {
+.partner-item {
     flex: 0 1 14%;
     display: flex;
     justify-content: center;
     align-items: center;
-    box-sizing: border-box;
 }
 
-.testimonials-wrapper {
+.partner-logo {
     position: relative;
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 80px;
 }
 
-.testimonials-logo {
-    max-width: 120px;
-    max-height: 80px;
+.partner-logo img {
+    max-width: 100%;
+    max-height: 100%;
     object-fit: contain;
-    transition: transform 0.2s;
 }
 
-.testimonials-wrapper:hover .testimonials-caption {
+.partner-logo:hover .partner-caption {
     opacity: 1;
     visibility: visible;
 }
 
-.testimonials-caption {
+.partner-caption {
     position: absolute;
     bottom: -40px;
     left: 50%;
@@ -65,53 +65,53 @@
 }
 
 @media (max-width: 1200px) {
-    .testimonials-item {
+    .partner-item {
         flex: 0 1 16%;
     }
 }
 
 @media (max-width: 992px) {
-    .testimonials-item {
+    .partner-item {
         flex: 0 1 20%;
     }
 }
 
 @media (max-width: 768px) {
-    .testimonials-title {
+    .partners-title {
         font-size: 36px;
         margin-bottom: 40px;
     }
 
-    .testimonials-item {
+    .partner-item {
         flex: 0 1 25%;
     }
 
-    .testimonials-logo {
-        max-width: 100px;
-        max-height: 60px;
+    .partner-logo {
+        width: 100px;
+        height: 60px;
     }
 
-    .testimonials-caption {
+    .partner-caption {
         font-size: 0.8rem;
         bottom: -35px;
     }
 }
 
 @media (max-width: 480px) {
-    .testimonials-title {
+    .partners-title {
         font-size: 28px;
     }
 
-    .testimonials-item {
+    .partner-item {
         flex: 0 1 50%;
     }
 
-    .testimonials-logo {
-        max-width: 90px;
-        max-height: 50px;
+    .partner-logo {
+        width: 90px;
+        height: 50px;
     }
 
-    .testimonials-caption {
+    .partner-caption {
         font-size: 0.75rem;
         bottom: -30px;
     }

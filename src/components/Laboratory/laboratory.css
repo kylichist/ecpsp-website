@@ -1,42 +1,69 @@
-.laboratory-wrapper {
-    width: 100%;
-    padding: 0 1rem 3rem;
-    box-sizing: border-box;
-    overflow-x: hidden;
+.laboratory-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
 }
 
-.laboratory-section {
-    max-width: var(--dl-layout-size-maxwidth);
-    margin: 0 auto;
-    box-sizing: border-box;
-    width: 100%;
-    padding: 0 1rem;
+.laboratory-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.laboratory-toggle svg {
+    width: 20px;
+    fill: currentColor;
 }
 
 .laboratory-title {
     font-size: 48px;
-    font-family: 'Stix Two Text', serif;
-    margin-bottom: 1.25rem;
+    font-family: var(--heading-font);
     text-align: center;
 }
 
 .laboratory-slider {
     position: relative;
     width: 100%;
-    overflow: hidden;
+    overflow: clip;
 }
 
 .laboratory-track {
     display: flex;
     width: max-content;
-    gap: 2rem;
     animation: scroll-left 60s linear infinite;
+}
+
+.laboratory-track.paused {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .laboratory-slider {
+        overflow-x: auto;
+    }
+
+    .laboratory-slide img {
+        max-width: calc(100vw - 5rem);
+    }
+}
+
+.laboratory-strip {
+    display: flex;
+    gap: 2rem;
+    padding-right: 2rem;
 }
 
 .laboratory-slide {
     flex: 0 0 auto;
     padding: 0.5rem;
-    box-sizing: border-box;
 }
 
 .laboratory-slide img {
