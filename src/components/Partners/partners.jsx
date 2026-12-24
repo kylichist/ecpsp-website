@@ -1,27 +1,25 @@
-import React from 'react'
-
+import {partners} from './data'
 import './partners.css'
 
-const PARTNER_CAPTIONS = ["СКА, г. Санкт-Петербург", "ООО «Максидом»", "ООО «ЛСР-Строй»", "ООО «СПМБМООО «Малахит»", "ООО «ТехноНИКОЛЬ-Северо-запад»", "ПАО «Ленэнерго» «ДСО»", "СПбДА РПЦ", "ООО «Сэтл Групп»", "СПбГБУК «Санкт-Петербургский большой театр кукол»", "ЗАО «Контейнерный терминал Санкт-Петербург»", "СПбГБУЗ «Елизаветинская больница»", "АО «Русская Телефонная Компания»", "АО «ПИиНИИ ВТ «Ленаэропроект»", "СК «Авангард»", "ОАО «Ленинградское областное жилищное агентство»", "ООО «БВИ-инжиниринг»", "ООО «Газпром Инвест»", "АО «Строительный Трест»", "ООО «Гарда-Проект»", "ГМЗ «Петергоф»", "ООО «Адамант-проект»"]
-
-const Partners = () => {
-    return (<div className="testimonials-container10" id="partners">
-        <h2 className="testimonials-title">Партнеры</h2>
-        <div className="testimonials-grid">
-            {Array.from({length: PARTNER_CAPTIONS.length}).map((_, index) => (
-                <div className="testimonials-item" key={index}>
-                    <div className="testimonials-wrapper">
+const Partners = () => (
+    <section className="partners" id="partners" aria-labelledby="partners-title">
+        <h2 id="partners-title" className="partners-title">Партнеры</h2>
+        <div className="partners-grid">
+            {partners.map(partner => (
+                <div className="partner-item" key={partner.id}>
+                    <div className="partner-logo">
                         <img
-                            src={`/images/partners/${index + 1}.png`}
-                            alt={`Партнёр ${index + 1}`}
-                            className="testimonials-logo"
+                            loading="lazy"
+                            decoding="async"
+                            src={partner.logo}
+                            alt={partner.name}
                         />
-                        {PARTNER_CAPTIONS[index] && (
-                            <div className="testimonials-caption">{PARTNER_CAPTIONS[index]}</div>)}
+                        <div className="partner-caption" aria-hidden="true">{partner.name}</div>
                     </div>
-                </div>))}
+                </div>
+            ))}
         </div>
-    </div>)
-}
+    </section>
+)
 
 export default Partners

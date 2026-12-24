@@ -1,4 +1,4 @@
-.hero17-header78 {
+.hero {
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -8,43 +8,33 @@
     gap: 40px;
 }
 
-.hero17-text1 {
+.hero-title {
     font-size: 2.5rem;
-    font-family: 'Stix Two Text', serif;
+    font-family: var(--heading-font);
     text-align: center;
-    margin: 0;
 }
 
-.hero17-column.hero17-row {
+.hero-content {
     display: flex;
     align-items: center;
     gap: 40px;
-    max-width: var(--dl-layout-size-maxwidth);
+    max-width: var(--content-width);
     width: 100%;
 }
 
-.hero17-logo {
+.hero-logo {
     width: 500px;
     height: 500px;
-    background-size: cover;
-    background-position: center;
+    object-fit: cover;
     border-radius: 20px;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
     flex-shrink: 0;
 }
 
-.hero17-text-block {
+.hero-description {
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    position: relative;
-}
-
-.hero17-text2 {
     font-size: 1.1rem;
     line-height: 1.7;
-    margin: 0;
     padding: 30px 20px;
     border-left: 4px solid #aaa;
     background: rgba(255, 255, 255, 0.6);
@@ -54,82 +44,80 @@
     color: #333;
 }
 
-.hero17-quote-mark {
+.hero-quote-mark {
     font-size: 3rem;
     line-height: 0.6;
     color: #aaa;
 }
 
-.hero17-quote-mark.top {
+.hero-quote-mark.top {
     float: left;
     margin-right: 10px;
 }
 
-.hero17-quote-mark.bottom {
+.hero-quote-mark.bottom {
     float: right;
     margin-left: 10px;
 }
 
-.hero17-text4 {
+.hero-description p {
     white-space: pre-wrap;
-    font-family: inherit;
-    margin: 0;
 }
 
 @media (max-width: 1024px) {
-    .hero17-logo {
+    .hero-logo {
         width: 280px;
         height: 280px;
     }
 
-    .hero17-text1 {
+    .hero-title {
         font-size: 2rem;
     }
 
-    .hero17-text2 {
+    .hero-description {
         font-size: 1rem;
     }
 }
 
 @media (max-width: 768px) {
-    .hero17-column.hero17-row {
+    .hero-content {
         flex-direction: column;
         align-items: center;
         gap: 20px;
     }
 
-    .hero17-logo {
+    .hero-logo {
         width: 250px;
         height: 250px;
     }
 
-    .hero17-text1 {
+    .hero-title {
         font-size: 1.8rem;
     }
 
-    .hero17-text2 {
+    .hero-description {
         font-size: 0.95rem;
         text-align: center;
         border-left: none;
     }
 
-    .hero17-quote-mark.top, .hero17-quote-mark.bottom {
+    .hero-quote-mark.top, .hero-quote-mark.bottom {
         float: none;
         display: inline-block;
     }
 }
 
 @media (max-width: 480px) {
-    .hero17-logo {
+    .hero-logo {
         width: 200px;
         height: 200px;
     }
 
-    .hero17-text1 {
+    .hero-title {
         font-size: 1.5rem;
     }
 
-    .hero17-text2 {
+    .hero-description {
         font-size: 0.9rem;
     }
 }

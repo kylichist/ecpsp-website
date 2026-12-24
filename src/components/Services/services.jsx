@@ -1,55 +1,63 @@
-import React, {useState} from 'react'
-import {AnimatePresence, motion} from 'framer-motion'
+import {useState} from 'react'
+import {AnimatePresence} from 'framer-motion'
+import * as m from 'framer-motion/m'
+import useReducedMotion from '../../useReducedMotion'
 
+import {services} from './data'
 import './services.css'
 
-const servicesData = [{
-    title: 'Обследование и мониторинг технического состояния зданий и сооружений',
-    details: ['Обследование оснований и фундаментов, ограждающих и несущих конструкций.', 'Обследование температурно-влажностного режима', 'Строительно-микологические исследования', 'Поверочные расчеты основных несущих конструкций', 'Определение фактической несущей способности несущих конструкций', 'Выполнение архитектурно-строительных обмерных работ', 'Выполнение визуального и инструментального освидетельствования несущих и ограждающих конструкций с анализом их текущего состояния, выявлением дефектов и повреждений.', 'Откопка шурфов для освидетельствования типов и фактического состояния фундаментов', 'Выполнение динамического зондирования', 'Отбор образцов грунтов основания', 'Лабораторное исследование грунта основания с предоставлением протоколов аккредитованной лаборатории', 'Лабораторное определение фактической прочности бутовой кладки и раствора фундаментов зданий с предоставлением протоколов аккредитованной лаборатории', 'Выполнение необходимой расчетно-графической части', 'Выполнение фотофиксации обследуемых конструкций, дефектов и повреждений с составлением дефектной ведомости', 'Выполнение геодезических работ (определение прогибов, кренов, отклонений)', 'Определение толщины защитного лакокрасочного покрытия строительных конструкций', 'Визуально-инструментальный контроль сварных соединений', 'Ультразвуковой контроль качества сварных соединений', 'Выполнение тепловизионной съемки', 'Сбор нагрузок', 'Определение фактической прочности бетона механическими методами неразрушающего контроля', 'Определение прочности бетона методов отрыва со скалыванием', 'Ультразвуковой метод определения прочности бетона', 'Определение толщины защитного слоя бетона и расположения арматуры в железобетонных конструкциях магнитным методом', 'Определение качества гидроизоляции методом сверхточной инструментальной дефектоскопии', 'Измерение влажности пиломатериалов и изделий из древесины диэлькометрическим методов', 'Выполнение вскрытий железобетонных конструкций для определения армирования', 'Выполнение испытаний несущих конструкций бетоноскопом, посредством отражения радиоволн от границ раздела сред с различной диэлектрической проницаемостью', 'Выполнение испытаний по определению фактического защитного слоя бетона и армирования неразрушающим способов, магнитным методов', 'Выполнение анализа имеющейся проектной, рабочей, исполнительной, технической и иной документации по объекту обследования']
-}, {title: 'Проектирование', details: ['Разработка проектной документации']}, {
-    title: 'Капитальный ремонт', details: []
-}, {
-    title: 'Технический надзор и строительный контроль', details: []
-}, {title: 'Авторский надзор', details: []}]
-
 const Services = () => {
-    const [openIndex, setOpenIndex] = useState(null)
-    const toggleCard = (index) => {
-        setOpenIndex(openIndex === index ? null : index)
-    }
+    const reducedMotion = useReducedMotion()
+    const [openId, setOpenId] = useState(null)
 
-    return (<div id="services" className="services-container1">
-        <div id="services-scroll" className="services-container">
-            <h2>Услуги</h2>
-            {servicesData.map((service, index) => (<div
-                key={index}
-                className={`service-card ${openIndex === index ? 'active' : ''}`}
-            >
-                <div
-                    className="service-header"
-                    onClick={() => toggleCard(index)}
-                >
-                    <h3>{service.title}</h3>
-                    <span className={`arrow ${openIndex === index ? 'open' : ''}`}>
-                ▼
-              </span>
-                </div>
-                <AnimatePresence>
-                    {openIndex === index && service.details.length > 0 && (<motion.div
-                        className="service-details-wrapper"
-                        initial={{height: 0, opacity: 0}}
-                        animate={{height: 'auto', opacity: 1}}
-                        exit={{height: 0, opacity: 0}}
-                        transition={{duration: 0.4, ease: 'easeInOut'}}
-                    >
-                        <ul className="service-details">
-                            {service.details.map((item, i) => (<li key={i}>{item}</li>))}
-                        </ul>
-                    </motion.div>)}
-                </AnimatePresence>
-            </div>))}
-        </div>
-    </div>)
+    return (
+        <section id="services" className="services" aria-labelledby="services-title">
+            <div id="services-scroll" className="services-container">
+                <h2 id="services-title">Услуги</h2>
+                {services.map(service => {
+                    const expanded = openId === service.id
+                    const hasDetails = service.details.length > 0
+                    return (
+                        <div key={service.id} className={expanded ? 'service-card active' : 'service-card'}>
+                            <h3>
+                                {hasDetails ? (
+                                    <button
+                                        className="service-header"
+                                        type="button"
+                                        aria-expanded={expanded}
+                                        aria-controls={`service-${service.id}`}
+                                        onClick={() => setOpenId(expanded ? null : service.id)}
+                                    >
+                                        {service.title}
+                                        <span className="service-arrow" aria-hidden="true">▼</span>
+                                    </button>
+                                ) : <span className="service-header">{service.title}</span>}
+                            </h3>
+                            {hasDetails && (
+                                <div id={`service-${service.id}`}>
+                                    <AnimatePresence>
+                                        {expanded && (
+                                            <m.div
+                                                className="service-details-wrapper"
+                                                initial={reducedMotion ? false : {height: 0, opacity: 0}}
+                                                animate={{height: 'auto', opacity: 1}}
+                                                exit={{height: 0, opacity: 0}}
+                                                transition={{duration: reducedMotion ? 0 : 0.4, ease: 'easeInOut'}}
+                                            >
+                                                <ul className="service-details">
+                                                    {service.details.map(item => <li key={item}>{item}</li>)}
+                                                </ul>
+                                            </m.div>
+                                        )}
+                                    </AnimatePresence>
+                                </div>
+                            )}
+                        </div>
+                    )
+                })}
+            </div>
+        </section>
+    )
 }
 
 export default Services

@@ -1,0 +1,23 @@
+export const partners = [
+    {id: 1, name: 'СКА, г. Санкт-Петербург', logo: '/images/partners/1.png'},
+    {id: 2, name: 'ООО «Максидом»', logo: '/images/partners/2.png'},
+    {id: 3, name: 'ООО «ЛСР-Строй»', logo: '/images/partners/3.png'},
+    {id: 4, name: 'АО «СПМБМ „Малахит“»', logo: '/images/partners/4.png'},
+    {id: 5, name: 'ООО «ТехноНИКОЛЬ-Северо-запад»', logo: '/images/partners/5.png'},
+    {id: 6, name: 'ПАО «Ленэнерго» «ДСО»', logo: '/images/partners/6.png'},
+    {id: 7, name: 'СПбДА РПЦ', logo: '/images/partners/7.png'},
+    {id: 8, name: 'ООО «Сэтл Групп»', logo: '/images/partners/8.png'},
+    {id: 9, name: 'СПбГБУК «Санкт-Петербургский большой театр кукол»', logo: '/images/partners/9.png'},
+    {id: 10, name: 'ЗАО «Контейнерный терминал Санкт-Петербург»', logo: '/images/partners/10.png'},
+    {id: 11, name: 'СПбГБУЗ «Елизаветинская больница»', logo: '/images/partners/11.png'},
+    {id: 12, name: 'АО «Русская Телефонная Компания»', logo: '/images/partners/12.png'},
+    {id: 13, name: 'АО «ПИиНИИ ВТ «Ленаэропроект»', logo: '/images/partners/13.png'},
+    {id: 14, name: 'СК «Авангард»', logo: '/images/partners/14.png'},
+    {id: 15, name: 'ОАО «Ленинградское областное жилищное агентство»', logo: '/images/partners/15.png'},
+    {id: 16, name: 'ООО «БВИ-инжиниринг»', logo: '/images/partners/16.png'},
+    {id: 17, name: 'ООО «Газпром Инвест»', logo: '/images/partners/17.png'},
+    {id: 18, name: 'АО «Строительный Трест»', logo: '/images/partners/18.png'},
+    {id: 19, name: 'ООО «Гарда-Проект»', logo: '/images/partners/19.png'},
+    {id: 20, name: 'ГМЗ «Петергоф»', logo: '/images/partners/20.png'},
+    {id: 21, name: 'ООО «Адамант-проект»', logo: '/images/partners/21.png'}
+]

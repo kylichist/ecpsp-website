@@ -1,262 +1,28 @@
-import React, {useEffect, useRef, useState} from 'react'
-import * as Collapsible from '@radix-ui/react-collapsible'
-import {AnimatePresence, motion} from 'framer-motion'
+import {useEffect, useRef, useState} from 'react'
+import * as m from 'framer-motion/m'
+import useReducedMotion from '../../useReducedMotion'
 
+import {filters, projects} from './data'
 import './portfolio.css'
-
-const CATEGORY_MAP = {
-    1: 'Обследование и мониторинг',
-    2: 'Проектирование',
-    3: 'Капитальный ремонт',
-    4: 'Технический надзор и строительный контроль',
-    5: 'Авторский надзор',
-    6: 'Объекты культурного наследия',
-}
-
-const CATEGORIES = [{id: 'all', label: 'Все'}, ...Object.entries(CATEGORY_MAP).map(([id, label]) => ({
-    id: Number(id), label
-}))]
-
-const projects = [
-    {
-        id: 1,
-        title: 'Здания бывшей электростанции «Общество электрического освещения 1886 года»',
-        categories: [1, 6],
-        description: `г. Санкт-Петербург, набережная Обводного канала, дом 76\n\n
-Реставрация и приспособление для современного использования объекта культурного наследия «Электростанция Общества электрического освещения 1886 года»\n\n
-Вид работ: визуально-инструментальное обследование`
-    }, {
-        id: 2,
-        title: 'ТРЦ «Галерея»',
-        categories: [1, 2, 4],
-        description: `г. Санкт-Петербург, Лиговский проспект, дом 30, литера А\n\n
-Виды работ: строительный контроль, обследование целостности и надежности фасадов, обследование строительных конструкций в ТРЦ «ГАЛЕРЕЯ» для дальнейшего проектирования возможности устройства мезонинов, лестничных клеток и эскалатора, обследование строительных конструкций, расчет нагрузок и разработка проектной документации по организации строительства, обследование лестничных маршей и шахты лифта на объекте МТС для определения конструктивной прочности, пожарной безопасности и техническому соответствию нормативным требованиям к лестницам для путей эвакуации, разработка технических решений`
-    }, {
-        id: 3,
-        title: 'Комплекс зданий гостиницы «Россиянка»',
-        categories: [1],
-        description: `Комплекс зданий по адресу: Краснодарский край, г-к Анапа, пр. Пионерский, д. 20, Литера А, Литера Б, Литера В, Литера Ж, Литера Е\n\n
-Виды работ: Визуально-инструментальное обследование конструкций`
-    }, {
-        id: 4,
-        title: 'Октябрьский электровагоноремонтный завод',
-        categories: [1, 2],
-        description: `Октябрьский электровагоноремонтный завод, здание Заводоуправления по адресу: г. Санкт-Петербург, д. 45, лит. Э\n\n
-Виды работ: визуально-инструментальное обследование несущих и ограждающих конструкций, разработка технических решений`
-    }, {
-        id: 5,
-        title: 'Новая сцена Академического малого драматического театра Европы',
-        categories: [1],
-        description: `Новая сцена Академического малого драматического театра Европы по адресу: г. Санкт-Петербург, Звенигородская улица, д.7, литер А\n\n
-Виды работ: освидетельствование уплотнения песчаной засыпки пазух между шпунтовым ограждением и ж/б стеной`
-    }, {
-        id: 6,
-        title: 'Склады OZON и Wildberries',
-        categories: [1, 4],
-        description: `Индустриальные парки «PNK парк Шушары-3», Универсальные индустриальные здания №№1-7\n\n
-Виды работ: технический надзор, визуально-инструментальное обследование технического состояния несущих и ограждающих строительных конструкций`
-    }, {
-        id: 7,
-        title: 'ТРК «Сити Молл»',
-        categories: [1, 4],
-        description: `Адрес: Санкт-Петербург, пр. Коломяжский, д.17, корп. 2, лит. А\n\n
-Виды работ: комплексное обследование несущих и ограждающих конструкций здания для выявления их действующего технического состояния, технический надзор`
-    }, {
-        id: 8,
-        title: 'ТК «Академический»',
-        categories: [1, 2, 4, 5],
-        description: `Адрес: г. Санкт-Петербург, Гражданский пр., д.41\n\n
-Виды работ: визуально-инструментальное обследование элементов каркаса здания, визуально-инструментальное обследование плиты перекрытия, визуально-инструментальное обследование шахты лифта, разработка конструкции опорной рамы видеоэкрана на фасада здания, разработка технических решений, проемов под вентиляцию, авторский надзор за проведением работ по усилению участков перекрытия, геодезический мониторинг за объектом строительства (реконструкции)`
-    }, {
-        id: 9,
-        title: 'ТРК «Меркурий»',
-        categories: [1],
-        description: `Адрес: г. Санкт-Петербург, ул. Савушкина, д. 141\n\n
-Виды работ: визуально-инструментальное обследование строительных конструкций покрытия`
-    }, {
-        id: 10,
-        title: 'Культурно-коммерческий комплекс «Французский Бульвар»',
-        categories: [1],
-        description: `Адрес: г. Санкт-Петербург, Бульвар Новаторов 11, корп. 2, лит. А\n\n
-Виды работ: Комплексное обследование несущих и ограждающих конструкций здания`
-    }, {
-        id: 11,
-        title: 'ТЦ « Метрополис»',
-        categories: [1],
-        description: `Адрес: г. Москва, Ленинградское ш., д. 16А, стр. 4\n\n
-Виды работ: визуально-инструментальное обследование строительных конструкций для целей реконструкции`
-    }, {
-        id: 12,
-        title: 'Здание многофункционального ТРК в Екатеринбурге',
-        categories: [1],
-        description: `Адрес Свердловская область, г. Екатеринбург, ул. Тверитина, д. 45\n\n
-Виды работ: визуально-инструментальное обследование многофункционального ТРК`
-    }, {
-        id: 13,
-        title: 'Санкт-Петербургский научно-исследовательский институт скорой помощи им. И.И. Джанелидзе',
-        categories: [3],
-        description: `«Санкт-Петербургский научно-исследовательский институт скорой помощи им. И.И. Джанелидзе»  (ГБУ СПб НИИ СП им. Джанелидзе)\n\n
-Выполнение работ по капитальному ремонту`
-    }, {
-        id: 14,
-        title: 'Санкт-Петербургское государственное бюджетное учреждение здравоохранения «Городская поликлиника № 30»',
-        categories: [2],
-        description: `Санкт-Петербургское государственное бюджетное учреждение здравоохранения «Городская поликлиника № 30»\n\n
-Разработка проектной документации`
-    }, {
-        id: 15,
-        title: '«Бюро судебно-медицинской экспертизы» (СПб ГБУЗ «БСМЭ»)',
-        categories: [2],
-        description: `Санкт-Петербургское государственное бюджетное учреждение «Бюро судебно-медицинской экспертизы» (СПб ГБУЗ «БСМЭ»)\n\n
-Разработка проектной документации `
-    }, {
-        id: 16,
-        title: '«Государственный музей-заповедник «Петергоф» (ГМЗ «Петергоф)',
-        categories: [2, 5, 6],
-        description: `Федеральное государственное бюджетное учреждение культуры «Государственный музей-заповедник «Петергоф» (ГМЗ «Петергоф)\n\n
-Разработка научно-проектной документации, организация и проведение авторского надзора и научного руководства при выполнении работ по приспособлению объекта культурного наследия федерального значения`
-    }, {
-        id: 17,
-        title: '«Медицинский колледж № 1» (СПб ГБПОУ «МК №1»)',
-        categories: [2],
-        description: `Санкт-Петербургское государственное бюджетное профессиональное образовательное учреждение «Медицинский колледж № 1» (СПб ГБПОУ «МК №1»)\n\n
-Разработка проектной документации`
-    }, {
-        id: 18,
-        title: 'г. Санкт-Петербург, Комендантский проспект, участок 1',
-        categories: [1],
-        description: `Г. Санкт-Петербург, Комендантский проспект, участок 1\n\n
-Выполнение работ по геодезическому мониторингу `
-    }, {
-        id: 19,
-        title: 'г. Санкт-Петербург, Крестовский пр., д. 18, лит. А.',
-        categories: [2],
-        description: `197110, г. Санкт-Петербург, Крестовский пр., д. 18, лит. А.\n\n
-Разработка проектной документации`
-    }, {
-        id: 20,
-        title: 'Санкт-Петербургское государственное бюджетное учреждение здравоохранения «Городская больница №9»',
-        categories: [3],
-        description: `Санкт-Петербургское государственное бюджетное учреждение здравоохранения «Городская больница №9»\n\n
-Выполнение работ по капитальному ремонту пандусов, крылец, входной группы, асфальтового покрытия и благоустройству`
-    }, {
-        id: 21,
-        title: 'Санкт-Петербургское государственное бюджетное учреждение здравоохранения «Родильный дом № 16»',
-        categories: [2],
-        description: `Санкт-Петербургское государственное бюджетное учреждение здравоохранения «Родильный дом № 16» (СПб ГБУЗ «Родильный дом №16»)\n\n
-Разработка проектной документации `
-    }, {
-        id: 22,
-        title: 'Санкт-Петербургское государственное бюджетное учреждение здравоохранения «Психиатрическая больница №1 им. П.П. Кащенко»',
-        categories: [5],
-        description: `Санкт-Петербургское государственное бюджетное учреждение здравоохранения «Психиатрическая больница №1 им. П.П. Кащенко»\n\n
-Оказание услуг по осуществлению научного руководства и авторского надзора за выполнением работ`
-    }, {
-        id: 23,
-        title: 'Санкт-Петербургское государственное бюджетное учреждение здравоохранения «Городской кожно-венерологический диспансер» (СПб ГБУЗ «ГорКВД»)',
-        categories: [3, 5, 6],
-        description: `Санкт-Петербургское государственное бюджетное учреждение здравоохранения «Городской кожно-венерологический диспансер» (СПб ГБУЗ «ГорКВД»)\n\n
-Работы по ремонту помещений, организация и проведение авторского надзора и научно-технического руководства при выполнении работ по ремонту помещений с целью поддержания их эксплуатационных показателей объекта культурного наследия регионального значения`
-    }, {
-        id: 24,
-        title: 'Санкт-Петербургское государственное бюджетное учреждение здравоохранения «Детский городской многопрофильный клинический специализированный центр высоких медицинских технологий»',
-        categories: [2],
-        description: `Санкт-Петербургское государственное бюджетное учреждение здравоохранения «Детский городской многопрофильный клинический специализированный центр высоких медицинских технологий»\n\n
-Разработка проектной документации`
-    }, {
-        id: 25,
-        title: 'Православная местная религиозная организация Приход собора Воскресения Христова (Смольного собора)',
-        categories: [4],
-        description: `Православная местная религиозная организация Приход собора Воскресения Христова (Смольного собора)\n\n
-Услуги по осуществлению строительного контроля за проведением работ по изготовлению и монтажу металлических каркасов `
-    }, {
-        id: 26,
-        title: 'ТК «Лиговъ»',
-        categories: [1],
-        description: `ТК «Лиговъ»\n\n
-Выполнение работ по геодезическому мониторингу за объектом строительства (реконструкции), работы по визуально-инструментальному обследованию узлов крепления металлических фахверков`
-    }, {
-        id: 27,
-        title: 'Санкт-Петербургское государственное казенное учреждение здравоохранения «Детский туберкулезный санаторий Жемчужина»',
-        categories: [2, 6],
-        description: `Санкт-Петербургское государственное казенное учреждение здравоохранения «Детский туберкулезный санаторий Жемчужина» (СПб ГКУЗ Детский туберкулезный санаторий «Жемчужина»)\n\n
-Разработка проектной документации`
-    }, {
-        id: 28,
-        title: 'Санкт-Петербургское государственное бюджетное учреждение здравоохранения "Городская больница №38 им. Н.А. Семашко"',
-        categories: [3, 5],
-        description: `Санкт-Петербургское государственное бюджетное учреждение здравоохранения "Городская больница №38 им. Н.А. Семашко" (СПб ГБУЗ "городская больница №38 им. Н.А. Семашко")\n\n
-Выполнение работ по ремонту асфальтового покрытия дворовой территории, услуги по осуществлению авторского надзора за выполнение работ по ремонту асфальтового покрытия дворовой территории`
-    }, {
-        id: 29,
-        title: 'Санкт-Петербургское государственное казенное учреждение здравоохранения «Центр восстановительного лечения «Детская психиатрия» имени С.С. Мнухина»',
-        categories: [2],
-        description: `Санкт-Петербургское государственное казенное учреждение здравоохранения «Центр восстановительного лечения «Детская психиатрия» имени С.С. Мнухина» (СПб ГКУЗ ЦВЛ «Детская психиатрия» имени С.С. Мнухина)\n\n
-Разработка проектной документации`
-    }, {
-        id: 30,
-        title: 'Многоквартирные жилые дома на пр. Энгельса',
-        categories: [1],
-        description: `Многоквартирные жилые дома на пр. Энгельса\n
-Адрес: г. Санкт-Петербург, муниципальный округ Светлановское, пр. Энгельса, кадастровый номер участка: 78:36:0005354:1683, участок 3\n\n
-Выполнение работ по дополнительному геодезическому мониторингу за подземной автостоянкой объекта строительства`
-    }, {
-        id: 31,
-        title: 'Санкт-Петербургское государственное бюджетное учреждение «Дом молодежи Василеостровского района Санкт-Петербурга»',
-        categories: [2, 3, 6],
-        description: `Санкт-Петербургское государственное бюджетное учреждение «Дом молодежи Василеостровского района Санкт-Петербурга»\n\n
-Выполнение работ по сохранению выявленного объекта культурного наследия (выполнение работ по ремонту главной лестницы и примыкающих тамбуров в здании с разработкой рабочей документации)`
-    }, {
-        id: 32,
-        title: 'ТРК «Норд»',
-        categories: [2],
-        description: `ТРК «Норд»\n\n
-Разработка технических решений`
-    }
-]
 
 const imgById = (id, file) => `/images/projects/${id}/${file}`
 
-const preloadImages = (sources) => Promise.all(sources.map((src) => new Promise((resolve) => {
-    const img = new Image()
-    img.src = src
-    img.onload = resolve
-})))
-
 const Portfolio = () => {
-    const [openIndex, setOpenIndex] = useState(null)
+    const reducedMotion = useReducedMotion()
+    const [openId, setOpenId] = useState(null)
     const [itemsPerRow, setItemsPerRow] = useState(3)
-    const [imagesLoaded, setImagesLoaded] = useState(true)
     const [activeCategory, setActiveCategory] = useState('all')
     const detailRef = useRef(null)
     const gridRef = useRef(null)
-    const countsByCategory = Object.fromEntries(Object.keys(CATEGORY_MAP).map((k) => [Number(k), projects.filter((p) => p.categories.includes(Number(k))).length]))
-    const filteredProjects = activeCategory === 'all' ? projects : projects.filter((p) => p.categories.includes(activeCategory))
-
-    const handleFilter = (cat) => {
-        setActiveCategory(cat)
-        setOpenIndex(null)
-    }
-
-    const handleClick = async (index) => {
-        if (openIndex === index) {
-            setOpenIndex(null)
-        } else {
-            setImagesLoaded(false)
-            const proj = filteredProjects[index]
-            await preloadImages([imgById(proj.id, 'detail1.jpg'), imgById(proj.id, 'detail2.jpg')])
-            setImagesLoaded(true)
-            setOpenIndex(index)
-        }
-    }
+    const filteredProjects = activeCategory === 'all'
+        ? projects
+        : projects.filter(project => project.categories.includes(activeCategory))
+    const openProject = filteredProjects.find(project => project.id === openId)
 
     useEffect(() => {
         const updateItemsPerRow = () => {
-            if (gridRef.current) {
-                const style = getComputedStyle(gridRef.current)
-                const perRow = parseInt(style.getPropertyValue('--items-per-row'), 10)
-                if (!isNaN(perRow) && perRow > 0) setItemsPerRow(perRow)
-            }
+            const style = getComputedStyle(gridRef.current)
+            setItemsPerRow(Number(style.getPropertyValue('--items-per-row')) || 1)
         }
         updateItemsPerRow()
         window.addEventListener('resize', updateItemsPerRow)
@@ -264,92 +30,103 @@ const Portfolio = () => {
     }, [])
 
     useEffect(() => {
-        if (detailRef.current && openIndex !== null) {
-            const top = detailRef.current.getBoundingClientRect().top + window.scrollY
-            window.scrollTo({top: top - 100, behavior: 'smooth'})
-        }
-    }, [openIndex])
+        detailRef.current?.scrollIntoView()
+    }, [openId])
 
-    const renderDetails = (index) => {
-        const proj = filteredProjects[index]
-        return (<Collapsible.Root open={openIndex === index}>
-            <AnimatePresence mode="wait">
-                {openIndex === index && imagesLoaded && (<Collapsible.Content forceMount asChild>
-                    <motion.div
-                        className="portfolio-details-row"
-                        key={`details-${proj.id}`}
-                        initial={{opacity: 0, height: 0}}
-                        animate={{opacity: 1, height: 'auto'}}
-                        exit={{opacity: 0, height: 0}}
-                        transition={{duration: 0.25}}
-                        ref={detailRef}
-                    >
-                        <div className="portfolio-detail-content">
-                            <div className="portfolio-detail-images">
-                                <img src={imgById(proj.id, 'detail1.jpg')} alt="detail 1"/>
-                                <img src={imgById(proj.id, 'detail2.jpg')} alt="detail 2"/>
-                            </div>
-                            <pre style={{whiteSpace: 'pre-wrap', fontFamily: 'inherit', textAlign: 'left'}}>
-                    {proj.description}
-                  </pre>
-                        </div>
-                    </motion.div>
-                </Collapsible.Content>)}
-            </AnimatePresence>
-        </Collapsible.Root>)
-    }
-
-    const cards = []
-    for (let i = 0; i < filteredProjects.length; i += itemsPerRow) {
-        const row = []
-        for (let j = 0; j < itemsPerRow && i + j < filteredProjects.length; j++) {
-            const index = i + j
-            const proj = filteredProjects[index]
-            const isActive = openIndex === index
-            row.push(<motion.div
-                className={`portfolio-item ${isActive ? 'active' : ''}`}
-                key={`item-${proj.id}`}
-                onClick={() => handleClick(index)}
-                initial={{opacity: 0}}
+    const cards = filteredProjects.map(project => {
+        const expanded = project.id === openId
+        const preview = imgById(project.id, 'preview.webp')
+        const largePreview = imgById(project.id, 'preview-large.webp')
+        return (
+            <m.button
+                type="button"
+                className="portfolio-item"
+                key={project.id}
+                aria-expanded={expanded}
+                aria-controls={expanded ? 'project-details' : undefined}
+                onClick={() => setOpenId(expanded ? null : project.id)}
+                initial={reducedMotion ? false : {opacity: 0}}
                 animate={{opacity: 1}}
-                transition={{duration: 0.25}}
+                transition={{duration: reducedMotion ? 0 : 0.25}}
             >
-                <img src={imgById(proj.id, 'detail2.jpg')} alt={`Проект ${proj.id}`} className="portfolio-image"/>
-                <div className="caption">{proj.title}</div>
-            </motion.div>)
-        }
+                <img
+                    src={preview}
+                    srcSet={project.largePreviewWidth
+                        ? `${preview} 300w, ${largePreview} ${project.largePreviewWidth}w`
+                        : undefined}
+                    sizes={project.largePreviewWidth ? 'auto, 300px' : undefined}
+                    alt=""
+                    className="portfolio-image"
+                    loading="lazy"
+                    decoding="async"
+                    width="300"
+                    height="200"
+                />
+                <span className="portfolio-caption">{project.title}</span>
+            </m.button>
+        )
+    })
 
-        const lastInRowIndex = i + itemsPerRow - 1
-        const shouldRenderDetails = openIndex !== null && openIndex >= i && openIndex <= lastInRowIndex
-        cards.push(...row)
-        if (shouldRenderDetails) {
-            cards.push(<div className="portfolio-detail-wrapper" key={`details-${i}`}>
-                {renderDetails(openIndex)}
-            </div>)
-        }
+    if (openProject) {
+        const index = filteredProjects.indexOf(openProject)
+        const rowEnd = (Math.floor(index / itemsPerRow) + 1) * itemsPerRow
+        cards.splice(rowEnd, 0, (
+            <m.div
+                id="project-details"
+                className="portfolio-detail-wrapper"
+                key={`details-${openId}`}
+                ref={detailRef}
+                initial={reducedMotion ? false : {opacity: 0, height: 0}}
+                animate={{opacity: 1, height: 'auto'}}
+                transition={{duration: reducedMotion ? 0 : 0.25}}
+            >
+                <div className="portfolio-detail-content">
+                    <div className="portfolio-detail-images">
+                        {Object.entries(openProject.photos).map(([file, alt]) => (
+                            <img
+                                key={file}
+                                src={imgById(openId, file)}
+                                alt={alt}
+                                loading="lazy"
+                                decoding="async"
+                                onError={event => { event.currentTarget.hidden = true }}
+                            />
+                        ))}
+                    </div>
+                    <pre>{openProject.description}</pre>
+                </div>
+            </m.div>
+        ))
     }
 
-    return (<div className="portfolio-wrapper" id="portfolio">
-        <section className="portfolio-section">
-            <h2 className="portfolio-title">Портфолио</h2>
-            <div className="portfolio-filters">
-                {CATEGORIES.map((c) => {
-                    const count = c.id === 'all' ? projects.length : countsByCategory[c.id] ?? 0
-                    const active = activeCategory === c.id
-                    return (<button
-                        key={String(c.id)}
-                        className={`chip ${active ? 'active' : ''}`}
-                        onClick={() => handleFilter(c.id)}
-                        type="button"
-                    >
-                        <span className="chip-label">{c.label}</span>
-                        <span className="chip-count">{count}</span>
-                    </button>)
-                })}
+    return (
+        <section className="gallery-section" id="portfolio" aria-labelledby="portfolio-title">
+            <div className="gallery-content portfolio-section">
+                <h2 id="portfolio-title" className="portfolio-title">Портфолио</h2>
+                <div className="portfolio-filters">
+                    {filters.map(category => {
+                        const active = activeCategory === category.id
+                        return (
+                            <button
+                                key={category.id}
+                                className="portfolio-filter"
+                                type="button"
+                                aria-pressed={active}
+                                onClick={() => {
+                                    setOpenId(null)
+                                    setActiveCategory(category.id)
+                                }}
+                            >
+                                <span className="filter-label">{category.label}</span>
+                                <span className="filter-count">{category.count}</span>
+                            </button>
+                        )
+                    })}
+                </div>
+                <div className="portfolio-grid" ref={gridRef}>{cards}</div>
             </div>
-            <div className="portfolio-grid" ref={gridRef}>{cards}</div>
         </section>
-    </div>)
+    )
 }
 
 export default Portfolio

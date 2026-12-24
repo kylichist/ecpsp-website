@@ -1,26 +1,26 @@
-.services-container1 {
+.services {
     width: 100%;
     padding: 2rem 1rem 3rem;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
 }
 
-#services-scroll {
+.services-container {
+    margin: 0 auto;
+    padding: 40px 20px;
+    font-family: var(--heading-font);
     width: 100%;
-    max-width: var(--dl-layout-size-maxwidth);
+    max-width: var(--content-width);
 }
 
-#services-scroll > h2 {
+.services-container h2 {
     font-size: 36px;
-    font-family: 'Stix Two Text', serif;
     text-align: center;
     margin-bottom: 1.5rem;
     color: #222;
 }
 
 .service-card {
+    border: 2px solid #ddd;
+    padding: 32px;
     background-color: #fff;
     border-radius: 12px;
     margin-bottom: 1rem;
@@ -30,7 +30,7 @@
     overflow: hidden;
 }
 
-.service-card:hover {
+.service-card:has(button):hover {
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
     transform: translateY(-2px);
 }
@@ -41,27 +41,32 @@
 }
 
 .service-header {
+    width: 100%;
+    text-align: left;
+    font: inherit;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 0.9rem 1.2rem;
+}
+
+button.service-header {
     cursor: pointer;
 }
 
-.service-header h3 {
+.service-card h3 {
     font-size: 1.25rem;
     font-weight: 600;
-    margin: 0;
     color: #333;
 }
 
-.arrow {
+.service-arrow {
     font-size: 0.9rem;
     transition: transform 0.3s ease;
     color: #666;
 }
 
-.arrow.open {
+.service-header[aria-expanded="true"] .service-arrow {
     transform: rotate(180deg);
 }
 
@@ -84,11 +89,11 @@
 }
 
 @media (max-width: 768px) {
-    #services-scroll > h2 {
+    .services-container h2 {
         font-size: 1.75rem;
     }
 
-    .service-header h3 {
+    .service-card h3 {
         font-size: 1rem;
     }
 
@@ -98,7 +103,7 @@
 }
 
 @media (max-width: 480px) {
-    #services-scroll > h2 {
+    .services-container h2 {
         font-size: 1.5rem;
     }
 
@@ -106,7 +111,7 @@
         padding: 0.75rem 1rem;
     }
 
-    .service-header h3 {
+    .service-card h3 {
         font-size: 0.95rem;
     }
 }

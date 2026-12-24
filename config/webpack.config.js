@@ -25,7 +25,7 @@ module.exports = {
                     options: {
                         presets: [
                             "@babel/preset-env",
-                            "@babel/preset-react"
+                            ["@babel/preset-react", {development: false}]
                         ],
                     }
                 }
@@ -46,14 +46,7 @@ module.exports = {
                 ]
             },
             {
-                test: /\.(png|jpe?g|gif|svg|pdf)$/,
-                type: "asset/resource",
-                generator: {
-                    filename: "assets/images/[name][hash][ext]"
-                }
-            },
-            {
-                test: /\.(woff2?|eot|ttf|otf)$/,
+                test: /\.woff2$/,
                 type: "asset/resource",
                 generator: {
                     filename: "assets/fonts/[name][hash][ext]"
@@ -71,15 +64,16 @@ module.exports = {
         }),
         new CopyWebpackPlugin({
             patterns: [
-                {from: path.resolve(__dirname, "../public/manifest.json"), to: "manifest.json"},
-                {from: path.resolve(__dirname, "../public/browserconfig.xml"), to: "browserconfig.xml"},
-                {from: path.resolve(__dirname, "../public/404.html"), to: "404.html"},
-                {from: path.resolve(__dirname, "../public/503.html"), to: "503.html"},
-                {from: path.resolve(__dirname, "../public/favicon.ico"), to: "favicon.ico"},
-                {from: path.resolve(__dirname, "../public/images"), to: "images"},
-                {from: path.resolve(__dirname, "../public/pdfs"), to: "pdfs"},
-                {from: path.resolve(__dirname, "../public/*.png"), to: "[name][ext]"},
-                {from: path.resolve(__dirname, "../public/robots.txt"), to: "robots.txt"}
+                ...["inter", "noto-sans", "stix-two-text"].map(font => ({
+                    from: require.resolve(`@fontsource-variable/${font}/LICENSE`),
+                    to: `assets/fonts/${font}-LICENSE.txt`
+                })),
+                {
+                    from: path.resolve(__dirname, "../public"),
+                    globOptions: {
+                        ignore: ["**/index.html", "**/favicon.ico"]
+                    }
+                }
             ]
         })
     ],

@@ -1,23 +1,12 @@
-.portfolio-wrapper {
-    width: 100%;
-    padding: 0 1rem 3rem;
-    box-sizing: border-box;
-    overflow-x: hidden;
-}
-
 .portfolio-section {
-    max-width: var(--dl-layout-size-maxwidth);
-    margin: 0 auto;
-    box-sizing: border-box;
-    width: 100%;
-    padding: 0 1rem;
+    text-align: center;
 }
 
 .portfolio-title {
+    font-weight: 600;
     font-size: 48px;
-    font-family: 'Stix Two Text', serif;
+    font-family: var(--heading-font);
     margin-bottom: 1.25rem;
-    text-align: center;
 }
 
 .portfolio-filters {
@@ -28,7 +17,7 @@
     margin: 0 0 1.25rem;
 }
 
-.chip {
+.portfolio-filter {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -42,21 +31,21 @@
     transition: all 0.2s ease;
 }
 
-.chip:hover {
+.portfolio-filter:hover {
     background: #f2f2f2;
 }
 
-.chip.active {
+.portfolio-filter[aria-pressed="true"] {
     background: #111827;
     color: #ffffff;
     border-color: #111827;
 }
 
-.chip-label {
+.filter-label {
     line-height: 1;
 }
 
-.chip-count {
+.filter-count {
     padding: 0.15rem 0.55rem;
     border-radius: 9999px;
     background: #f3f4f6;
@@ -64,26 +53,27 @@
     font-weight: 500;
 }
 
-.chip.active .chip-count {
+.portfolio-filter[aria-pressed="true"] .filter-count {
     background: rgba(255, 255, 255, 0.2);
 }
 
 .portfolio-grid {
     --items-per-row: 3;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    grid-template-columns: repeat(var(--items-per-row), 1fr);
     gap: 1rem;
     width: 100%;
-    box-sizing: border-box;
 }
 
 .portfolio-item {
+    min-width: 0;
+    width: 100%;
     cursor: pointer;
     text-align: center;
     transition: transform 0.2s, box-shadow 0.2s;
     border-radius: 0.5rem;
     padding: 0.25rem;
-    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -93,56 +83,52 @@
     transform: scale(1.02);
 }
 
-.portfolio-item.active {
-    outline: none;
+.portfolio-item[aria-expanded="true"] {
     box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
     background-color: #f2f2f2;
 }
 
 .portfolio-image {
-    width: auto;
+    width: 300px;
     max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    border-radius: 0.5rem;
-    display: block;
-    box-sizing: border-box;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    border-radius: 6px;
 }
 
-.caption {
+.portfolio-item:hover img {
+    transform: scale(1.03);
+}
+
+.portfolio-caption {
+    color: #333;
     margin-top: 0.5rem;
     font-size: 1rem;
 }
 
 .portfolio-detail-wrapper {
+    overflow: hidden;
     grid-column: 1 / -1;
     width: 100%;
     display: flex;
     justify-content: center;
 }
 
-.portfolio-details-row {
+.portfolio-detail-content {
     background-color: #f9f9f9;
     border-radius: 0.5rem;
     padding: 2rem;
     box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     width: 100%;
-    max-width: var(--dl-layout-size-maxwidth);
-    box-sizing: border-box;
-}
-
-.portfolio-detail-content {
     display: flex;
     flex-direction: column;
     gap: 2rem;
-    max-width: 100%;
-    box-sizing: border-box;
 }
 
 .portfolio-detail-images {
     display: flex;
-    flex-direction: row;
     gap: 1rem;
     justify-content: center;
     align-items: center;
@@ -150,26 +136,28 @@
 }
 
 .portfolio-detail-images img {
+    aspect-ratio: auto 4 / 3;
     width: 48%;
     max-width: 700px;
     height: auto;
     object-fit: cover;
     border-radius: 0.5rem;
     flex-shrink: 0;
-    box-sizing: border-box;
 }
 
-.portfolio-detail-content p {
-    font-size: 1.1rem;
-    line-height: 1.7;
+.portfolio-detail-images img[hidden] {
+    display: none;
+}
+
+.portfolio-detail-content pre {
+    white-space: pre-wrap;
+    font-family: inherit;
     text-align: left;
-    box-sizing: border-box;
 }
 
 @media (max-width: 1024px) {
     .portfolio-grid {
         --items-per-row: 2;
-        grid-template-columns: repeat(2, 1fr);
     }
 
     .portfolio-detail-images img {
@@ -184,29 +172,17 @@
 
     .portfolio-grid {
         --items-per-row: 1;
-        grid-template-columns: 1fr;
     }
 
-    .portfolio-details-row {
+    .portfolio-detail-content {
         padding: 1rem;
     }
 
     .portfolio-detail-images {
         flex-direction: column;
-        gap: 1rem;
     }
 
-    .portfolio-detail-images img {
-        width: 100%;
-    }
-
-    .portfolio-image {
-        width: 100%;
-        max-width: 100%;
-        object-fit: contain;
-    }
-
-    .caption {
+    .portfolio-caption {
         font-size: 0.95rem;
     }
 
